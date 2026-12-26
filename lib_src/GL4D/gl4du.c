@@ -184,7 +184,7 @@ static void findPathOfMe(const char * argv0) {
 #endif
   char *tmp = pathOf(strlen(buf) > 0 ? buf : argv0);
   strncpy(_pathOfMe, tmp, sizeof _pathOfMe - 1);
-  free(_tmp);
+  free(tmp);
   _pathOfMeInit = 1;
 }
 
