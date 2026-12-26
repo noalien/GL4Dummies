@@ -602,6 +602,7 @@ static const char * gl4dfMCMD_mdbuV1FS/* New */ =
                else\n\
                  d = pow(d, sf);\n\
                w = 1.0 - d;\n\
+               if(w <= 0.0) continue;\n\
                sumcoul += w * (vec4(1.0) - ridge_river_fact * Ir_sign * (vec4(1.0) - pow(vec4(w), Ir_abs))) * coul; \
                suma += w * ridge_river_fact;\n\
                sumn += w; ++nw;\n\
