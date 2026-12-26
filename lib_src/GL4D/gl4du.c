@@ -182,7 +182,9 @@ static void findPathOfMe(const char * argv0) {
     fprintf(stderr, "%s (%s:%d) - finding exec path failed with readlink, error: %s\n",
 	    __func__, __FILE__, __LINE__, strerror(errno));
 #endif
-  strncpy(_pathOfMe, pathOf(strlen(buf) > 0 ? buf : argv0), sizeof _pathOfMe - 1);
+  char *tmp = pathOf(strlen(buf) > 0 ? buf : argv0);
+  strncpy(_pathOfMe, tmp, sizeof _pathOfMe - 1);
+  free(tmp);
   _pathOfMeInit = 1;
 }
 
